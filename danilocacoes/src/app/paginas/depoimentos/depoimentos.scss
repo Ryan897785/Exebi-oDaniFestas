@@ -1,0 +1,112 @@
+@use 'tema' as *;
+
+@include titulo-secao($claro: true);
+
+.depoimentos {
+  @include secao;
+  background-color: $roxo-escuro;
+  background-image: linear-gradient(135deg, $roxo-escuro, $roxo);
+}
+
+.depoimentos__container {
+  @include container;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 28px;
+
+  @media (max-width: 640px) {
+    // Mais espaço vertical por causa das aspas que ficam "para fora" do card
+    gap: 36px;
+  }
+}
+
+.depoimento {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 28px;
+  border-radius: 24px;
+
+  @media (max-width: 640px) {
+    padding: 30px 22px 24px;
+  }
+  background-color: $branco;
+  box-shadow: 0 6px 0 $amarelo, 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+.depoimento__aspas {
+  position: absolute;
+  top: -20px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: $rosa;
+  color: $branco;
+  font-size: 1.2rem;
+}
+
+.depoimento__estrelas {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  color: $amarelo;
+}
+
+.depoimento__texto {
+  flex: 1;
+  margin: 0 0 22px;
+  color: $roxo;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.depoimento__autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 2px dashed $lilas-fundo;
+}
+
+.depoimento__avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: $amarelo;
+  color: $roxo-escuro;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.depoimento__nome {
+  margin: 0;
+  color: $roxo-escuro;
+  font-weight: 900;
+}
+
+.depoimento__festa {
+  margin: 0;
+  color: $rosa;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.final {
+  @include secao-final;
+}
+
+.final__container {
+  @include container;
+}

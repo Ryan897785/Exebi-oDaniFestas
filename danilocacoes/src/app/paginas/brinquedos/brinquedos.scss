@@ -1,0 +1,138 @@
+@use 'tema' as *;
+
+.brinquedos {
+  @include secao;
+  padding-top: 48px;
+  background-color: $branco;
+}
+
+.brinquedos__container {
+  @include container;
+}
+
+.ferramentas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 3px solid $lilas-fundo;
+  background-color: $branco;
+  color: $roxo;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: $rosa;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: $roxo-escuro;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.filtros__botao {
+  padding: 10px 22px;
+  border: 2px solid $lilas-fundo;
+  border-radius: 999px;
+  background-color: $lilas-fundo;
+  color: $roxo-escuro;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+
+  &:hover {
+    border-color: $rosa;
+  }
+}
+
+.filtros__botao--ativo {
+  background-color: $rosa;
+  border-color: $rosa;
+  color: $branco;
+  box-shadow: 0 4px 10px rgba(233, 30, 132, 0.3);
+}
+
+.contagem {
+  margin: 0 0 24px;
+  text-align: center;
+  color: $roxo;
+  font-weight: 800;
+}
+
+.grade {
+  @include grade-cards;
+}
+
+.vazio {
+  padding: 48px 16px;
+  text-align: center;
+  color: $roxo;
+  font-weight: 800;
+  font-size: 1.1rem;
+
+  i {
+    font-size: 3rem;
+    color: $rosa;
+  }
+}
+
+.vazio__botao {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 999px;
+  background-color: $rosa;
+  color: $branco;
+  font-family: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.brinquedos__chamada {
+  margin-top: 56px;
+}
+
+@media (max-width: 640px) {
+  .brinquedos {
+    padding-top: 32px;
+  }
+
+  .filtros {
+    gap: 8px;
+  }
+
+  .filtros__botao {
+    padding: 10px 18px;
+  }
+
+  .brinquedos__chamada {
+    margin-top: 40px;
+  }
+}

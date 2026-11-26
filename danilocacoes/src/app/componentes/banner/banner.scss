@@ -1,0 +1,265 @@
+@use 'tema' as *;
+
+.banner {
+  position: relative;
+  height: clamp(460px, 48vw, 640px);
+  overflow: hidden;
+  background-color: $roxo-escuro;
+  // Permite rolar a página na vertical, mas deixa o deslizar lateral para o carrossel
+  touch-action: pan-y;
+}
+
+.banner__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  background-image: linear-gradient(135deg, $roxo-escuro, $roxo);
+}
+
+.banner__slide--ativo {
+  opacity: 1;
+}
+
+// Foto de fundo nítida, ocupando o lado direito do banner de cima a baixo.
+// Como não ocupa a largura toda, aparece bem menos cortada.
+.banner__img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+  // A borda esquerda da foto vai "sumindo" no roxo, sem linha marcando
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+}
+
+.banner__conteudo {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: $branco;
+}
+
+.banner__titulo {
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 0.95;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+}
+
+.banner__titulo-linha {
+  text-shadow: 3px 3px 0 $roxo-escuro, -2px -2px 0 $roxo-escuro, 2px -2px 0 $roxo-escuro, -2px 2px 0 $roxo-escuro;
+
+  // Computador/tablet (foto ao lado do texto): uma linha muito comprida
+  // (ex: "e Algodão Doce") quebra em duas em vez de invadir a foto.
+  // 5.8em cabe a maior linha dos outros slides ("de Bolinhas"), então eles não mudam.
+  @media (min-width: 821px) {
+    max-width: 5.8em;
+    text-wrap: balance;
+  }
+}
+
+.banner__titulo-linha--destaque {
+  color: $amarelo;
+}
+
+.banner__faixa {
+  margin-top: 12px;
+  padding: 6px 18px;
+  border-radius: 10px;
+  background-color: $rosa;
+  font-size: 0.42em;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+  box-shadow: 0 4px 0 $roxo-escuro;
+}
+
+.banner__subtitulo {
+  margin: 0 0 26px;
+  max-width: 420px;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.banner__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 26px 8px 8px;
+  border-radius: 999px;
+  background-color: $amarelo;
+  color: $roxo-escuro;
+  font-weight: 900;
+  font-size: 1.05rem;
+  text-decoration: none;
+  box-shadow: 0 5px 0 $amarelo-escuro, 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.banner__cta-icone {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: $verde;
+  color: $branco;
+  font-size: 1.3rem;
+}
+
+.banner__seta {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: $roxo-escuro;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $amarelo;
+  }
+}
+
+.banner__seta--esq { left: 16px; }
+.banner__seta--dir { right: 16px; }
+
+.banner__pontos {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.banner__ponto {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.banner__ponto--ativo {
+  width: 28px;
+  background-color: $amarelo;
+}
+
+// Tablet deitado
+@media (max-width: 1024px) {
+  .banner__conteudo {
+    padding: 0 64px;
+  }
+
+  .banner__img {
+    width: 54%;
+  }
+
+  // Texto fica no lado roxo, sem cobrir o brinquedo
+  .banner__titulo,
+  .banner__subtitulo {
+    max-width: 46%;
+  }
+}
+
+// Tablet em pé e celular: foto em cima, texto embaixo
+@media (max-width: 820px) {
+  .banner {
+    height: clamp(640px, 120vw, 860px);
+  }
+
+  .banner__img {
+    width: 100%;
+    height: 60%;
+    // Aqui a foto some suavemente por baixo, onde começa o texto
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+
+  .banner__conteudo {
+    padding: 0 40px 64px;
+    justify-content: flex-end;
+  }
+
+  .banner__titulo,
+  .banner__subtitulo {
+    max-width: 100%;
+  }
+
+  // Setas na altura do meio da foto
+  .banner__seta {
+    top: 30%;
+  }
+}
+
+@media (max-width: 640px) {
+  .banner {
+    height: clamp(640px, 180vw, 760px);
+  }
+
+  .banner__img {
+    height: 52%;
+  }
+
+  .banner__subtitulo {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .banner__cta {
+    font-size: 1rem;
+  }
+
+  .banner__conteudo {
+    padding: 0 20px 56px;
+  }
+
+  .banner__seta {
+    top: 28%;
+    width: 36px;
+    height: 36px;
+  }
+
+  .banner__seta--esq { left: 8px; }
+  .banner__seta--dir { right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner__slide,
+  .banner__ponto,
+  .banner__cta {
+    transition: none;
+  }
+}

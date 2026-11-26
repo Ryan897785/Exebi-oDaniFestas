@@ -1,0 +1,55 @@
+<app-cabecalho-pagina
+  titulo="Nossos Brinquedos"
+  subtitulo="Brinquedos limpos, revisados e montados pela nossa equipe. Escolha a diversão da sua festa!"
+/>
+
+<section class="brinquedos">
+  <div class="brinquedos__container">
+    <div class="ferramentas">
+      <label class="busca">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="visualmente-oculto">Buscar brinquedo</span>
+        <input type="search" placeholder="Buscar brinquedo..." [(ngModel)]="busca" />
+      </label>
+
+      <div class="filtros" role="group" aria-label="Filtrar por categoria">
+        @for (categoria of categorias; track categoria) {
+          <button
+            type="button"
+            class="filtros__botao"
+            [class.filtros__botao--ativo]="filtro() === categoria"
+            [attr.aria-pressed]="filtro() === categoria"
+            (click)="filtro.set(categoria)"
+          >
+            {{ categoria }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <p class="contagem" aria-live="polite">
+      {{ brinquedosFiltrados().length }}
+      {{ brinquedosFiltrados().length === 1 ? 'brinquedo encontrado' : 'brinquedos encontrados' }}
+    </p>
+
+    @if (brinquedosFiltrados().length) {
+      <ul class="grade">
+        @for (brinquedo of brinquedosFiltrados(); track brinquedo.id) {
+          <li><app-card-brinquedo [brinquedo]="brinquedo" /></li>
+        }
+      </ul>
+    } @else {
+      <div class="vazio">
+        <i class="fa-regular fa-face-frown"></i>
+        <p>Nenhum brinquedo encontrado.</p>
+        <button type="button" class="vazio__botao" (click)="limparFiltros()">Ver todos</button>
+      </div>
+    }
+
+    <app-chamada-orcamento
+      class="brinquedos__chamada"
+      titulo="Não achou o que procurava?"
+      texto="Fale com a gente! Montamos combos de brinquedos sob medida para a sua festa."
+    />
+  </div>
+</section>

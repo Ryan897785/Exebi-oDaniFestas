@@ -1,0 +1,127 @@
+@use 'tema' as *;
+
+.rodape {
+  background-color: $roxo-escuro;
+  border-top: 4px solid $amarelo;
+  color: $branco;
+}
+
+.rodape__container {
+  @include container;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  padding: 48px 24px 32px;
+}
+
+.rodape__logo {
+  width: 96px;
+  height: 96px;
+  padding: 8px;
+  border-radius: 50%;
+  background-color: $branco;
+}
+
+.rodape__texto {
+  max-width: 320px;
+  margin: 16px 0;
+  font-weight: 700;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.rodape__redes {
+  display: flex;
+  gap: 18px;
+
+  a {
+    color: $branco;
+    font-size: 1.3rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $amarelo;
+    }
+  }
+}
+
+.rodape__titulo {
+  margin: 0 0 16px;
+  color: $amarelo;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.rodape__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 700;
+
+  a {
+    color: $branco;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $amarelo;
+    }
+  }
+
+  i {
+    width: 18px;
+    color: $amarelo;
+  }
+}
+
+.rodape__copy {
+  margin: 0;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.8;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .rodape__container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .rodape__marca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .rodape__lista {
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .rodape__container {
+    padding: 40px 16px 28px;
+  }
+
+  .rodape__redes a {
+    // Área de toque maior nos ícones das redes sociais
+    padding: 6px;
+  }
+
+  // Espaço extra embaixo para o botão flutuante do WhatsApp não cobrir o texto
+  .rodape__copy {
+    padding: 16px 16px 92px;
+  }
+}
+
+// Itens do menu que ainda não têm página: mesmo visual, mas não navegam
+.rodape__sem-pagina {
+  cursor: pointer;
+}

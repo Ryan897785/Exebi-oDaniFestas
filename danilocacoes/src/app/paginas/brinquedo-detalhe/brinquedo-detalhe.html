@@ -1,0 +1,73 @@
+@if (brinquedo(); as b) {
+  <app-cabecalho-pagina [titulo]="b.nome" paiTexto="Brinquedos" paiRota="/brinquedos" />
+
+  <section class="detalhe">
+    <div class="detalhe__container">
+      <div class="detalhe__foto">
+        <img class="detalhe__img" [src]="b.imagem" [alt]="b.alt" />
+        <span class="detalhe__categoria">{{ b.categoria }}</span>
+      </div>
+
+      <div class="detalhe__info">
+        <h2 class="detalhe__nome">{{ b.nome }}</h2>
+        <p class="detalhe__descricao">{{ b.descricao }}</p>
+
+        <ul class="caracteristicas">
+          @for (item of b.detalhes; track item) {
+            <li><i class="fa-solid fa-circle-check"></i> {{ item }}</li>
+          }
+        </ul>
+
+        <dl class="fichas">
+          @if (b.medidas) {
+            <div class="ficha">
+              <dt><i class="fa-solid fa-ruler-combined"></i> Medidas</dt>
+              <dd>{{ b.medidas }}</dd>
+            </div>
+          }
+          @if (b.idade) {
+            <div class="ficha">
+              <dt><i class="fa-solid fa-child-reaching"></i> Idade</dt>
+              <dd>{{ b.idade }}</dd>
+            </div>
+          }
+          <div class="ficha">
+            <dt><i class="fa-solid fa-truck"></i> Entrega</dt>
+            <dd>Entregamos, montamos e retiramos</dd>
+          </div>
+        </dl>
+
+        <div class="detalhe__acoes">
+          <a class="detalhe__botao" [href]="linkOrcamento()" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            Pedir orçamento deste brinquedo
+          </a>
+          <a class="detalhe__voltar" routerLink="/brinquedos">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar para os brinquedos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if (relacionados().length) {
+    <section class="relacionados">
+      <div class="detalhe__container detalhe__container--bloco">
+        <h2 class="relacionados__titulo">Você também pode gostar</h2>
+        <ul class="grade">
+          @for (item of relacionados(); track item.id) {
+            <li><app-card-brinquedo [brinquedo]="item" /></li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+} @else {
+  <app-cabecalho-pagina titulo="Brinquedo não encontrado" paiTexto="Brinquedos" paiRota="/brinquedos" />
+
+  <section class="detalhe detalhe--vazio">
+    <p>Não encontramos esse brinquedo. Ele pode ter saído do catálogo.</p>
+    <a class="detalhe__botao-rosa" routerLink="/brinquedos">Ver todos os brinquedos</a>
+  </section>
+}

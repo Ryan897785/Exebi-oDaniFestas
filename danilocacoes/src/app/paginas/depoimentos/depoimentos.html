@@ -1,0 +1,44 @@
+<app-cabecalho-pagina
+  titulo="Depoimentos"
+  subtitulo="A maior alegria da Dani Festas é ver a festa da sua família dar certo."
+/>
+
+<section class="depoimentos">
+  <div class="depoimentos__container">
+    <header class="titulo-secao">
+      <span class="titulo-secao__selo">Depoimentos</span>
+      <h2 class="titulo-secao__titulo">Quem alugou, <span>aprovou!</span></h2>
+      <p class="titulo-secao__texto">Veja o que os nossos clientes dizem sobre as festas.</p>
+    </header>
+
+    <ul class="lista">
+      @for (depoimento of depoimentos; track $index) {
+        <li class="depoimento">
+          <i class="depoimento__aspas fa-solid fa-quote-left" aria-hidden="true"></i>
+
+          <div class="depoimento__estrelas" aria-label="5 de 5 estrelas" role="img">
+            @for (estrela of estrelas; track estrela) {
+              <i class="fa-solid fa-star"></i>
+            }
+          </div>
+
+          <p class="depoimento__texto">{{ depoimento.texto }}</p>
+
+          <div class="depoimento__autor">
+            <span class="depoimento__avatar" aria-hidden="true">{{ depoimento.nome.charAt(0) }}</span>
+            <div>
+              <p class="depoimento__nome">{{ depoimento.nome }}</p>
+              <p class="depoimento__festa">{{ depoimento.festa }}</p>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final__container">
+    <app-chamada-orcamento titulo="Sua festa pode ser a próxima!" texto="Chame a gente e receba seu orçamento sem compromisso." />
+  </div>
+</section>

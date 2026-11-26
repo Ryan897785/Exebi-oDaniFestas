@@ -1,0 +1,31 @@
+@use 'tema' as *;
+
+@include titulo-secao;
+
+.secao {
+  @include secao;
+  background-color: $branco;
+}
+
+.container {
+  @include container;
+}
+
+.grade {
+  @include grade-cards;
+}
+
+.ver-todos {
+  margin-top: 40px;
+  text-align: center;
+
+  @media (max-width: 480px) {
+    .botao-rosa {
+      width: 100%;
+    }
+  }
+}
+
+.botao-rosa {
+  @include botao-rosa;
+}

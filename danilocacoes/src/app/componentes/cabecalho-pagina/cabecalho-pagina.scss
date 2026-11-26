@@ -1,0 +1,72 @@
+@use 'tema' as *;
+
+.cabecalho {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 24px 64px;
+  background-color: $roxo-escuro;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(255, 198, 26, 0.25) 0 60px, transparent 61px),
+    radial-gradient(circle at 88% 70%, rgba(233, 30, 132, 0.35) 0 90px, transparent 91px),
+    linear-gradient(135deg, $roxo-escuro, $roxo);
+  border-bottom: 6px solid $amarelo;
+  color: $branco;
+  text-align: center;
+}
+
+.cabecalho__container {
+  @include container;
+}
+
+.trilha {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  font-size: 0.88rem;
+  font-weight: 800;
+
+  a {
+    color: $amarelo;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  i {
+    font-size: 0.65rem;
+    opacity: 0.7;
+  }
+}
+
+.cabecalho__titulo {
+  margin: 18px 0 10px;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.cabecalho__subtitulo {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .cabecalho {
+    padding: 32px 16px 40px;
+  }
+
+  .cabecalho__subtitulo {
+    font-size: 1rem;
+  }
+}

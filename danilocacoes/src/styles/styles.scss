@@ -1,0 +1,47 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  margin: 0;
+  padding: 0;
+  // Evita rolagem lateral no celular caso algum elemento passe da largura da tela
+  overflow-x: clip;
+  // Destaque suave ao tocar em links/botões no celular
+  -webkit-tap-highlight-color: rgba(233, 30, 132, 0.15);
+}
+
+// Imagens nunca ficam maiores que o espaço disponível
+img {
+  max-width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  // Espaço do header fixo, para o título da seção não ficar escondido atrás dele
+  scroll-padding-top: 110px;
+  // Impede o iPhone de aumentar o texto sozinho ao girar a tela
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  @media (max-width: 640px) {
+    scroll-padding-top: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+// Esconde um texto na tela, mas mantém para leitores de tela (acessibilidade)
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

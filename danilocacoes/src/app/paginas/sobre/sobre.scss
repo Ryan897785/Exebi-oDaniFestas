@@ -1,0 +1,364 @@
+@use 'tema' as *;
+
+@include titulo-secao;
+
+// No bloco "Nossa história" o título fica alinhado à esquerda, ao lado da foto
+.sobre .titulo-secao {
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+.sobre__subtitulo {
+  margin: 24px 0 8px;
+  color: $roxo-escuro;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.sobre {
+  @include secao;
+  background-color: $lilas-fundo;
+}
+
+.sobre__container {
+  @include container;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.sobre__paragrafo {
+  margin: 0 0 16px;
+  color: $roxo;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.6;
+
+  strong {
+    color: $roxo-escuro;
+    font-weight: 900;
+  }
+}
+
+.diferenciais {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.diferencial {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background-color: $branco;
+  box-shadow: 0 6px 18px rgba(61, 10, 102, 0.08);
+}
+
+.diferencial__icone {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: $rosa;
+  color: $branco;
+  font-size: 1.2rem;
+}
+
+.diferencial__titulo {
+  margin: 0 0 4px;
+  color: $roxo-escuro;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.diferencial__texto {
+  margin: 0;
+  color: $roxo;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sobre__foto {
+  position: relative;
+  margin: 0 16px 16px 0;
+
+  // Moldura amarela deslocada atrás da foto
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    border-radius: 32px;
+    background-color: $amarelo;
+  }
+}
+
+.sobre__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 32px;
+  border: 6px solid $branco;
+  box-shadow: 0 16px 40px rgba(61, 10, 102, 0.2);
+}
+
+.sobre__adesivo {
+  position: absolute;
+  top: 24px;
+  left: -18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background-color: $rosa;
+  color: $branco;
+  font-weight: 900;
+  transform: rotate(-6deg);
+  box-shadow: 0 4px 0 $roxo-escuro;
+
+  i {
+    color: $amarelo;
+  }
+}
+
+// Selo redondo "6 anos de festa" no canto da foto
+.sobre__anos {
+  position: absolute;
+  right: -10px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 4px solid $branco;
+  background-color: $roxo-escuro;
+  color: $branco;
+  font-size: 0.85rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(6deg);
+  box-shadow: 0 8px 20px rgba(61, 10, 102, 0.35);
+
+  strong {
+    color: $amarelo;
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+}
+
+// ---------- Tipos de eventos ----------
+.eventos {
+  @include secao;
+  background-color: $branco;
+}
+
+.eventos__container {
+  @include container;
+}
+
+.eventos__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.evento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 22px;
+  border-radius: 24px;
+  border: 3px solid $lilas-fundo;
+  background-color: $branco;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(61, 10, 102, 0.08);
+  transition: transform 0.25s, border-color 0.25s;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-6px);
+      border-color: $amarelo;
+    }
+  }
+}
+
+.evento__icone {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background-color: $rosa;
+  color: $branco;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 0 $roxo-escuro;
+}
+
+// Cores diferentes para cada tipo de evento
+.evento:nth-child(2) .evento__icone { background-color: $roxo; }
+.evento:nth-child(3) .evento__icone { background-color: $verde; }
+.evento:nth-child(4) .evento__icone { background-color: $amarelo; color: $roxo-escuro; }
+
+.evento__titulo {
+  margin: 0 0 8px;
+  color: $roxo-escuro;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.evento__texto {
+  margin: 0;
+  color: $roxo;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+// ---------- Nosso objetivo ----------
+.objetivo {
+  padding: 0 24px 56px;
+  background-color: $branco;
+}
+
+.objetivo__caixa {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  border-radius: 32px;
+  background-color: $roxo-escuro;
+  background-image:
+    radial-gradient(circle at 8% 15%, rgba(255, 198, 26, 0.25) 0 50px, transparent 51px),
+    radial-gradient(circle at 92% 85%, rgba(233, 30, 132, 0.35) 0 70px, transparent 71px),
+    linear-gradient(135deg, $roxo-escuro, $roxo);
+  color: $branco;
+  text-align: center;
+  box-shadow: 0 8px 0 $amarelo;
+}
+
+.objetivo__icone {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background-color: $rosa;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.objetivo__titulo {
+  margin: 0 0 12px;
+  color: $amarelo;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 900;
+}
+
+.objetivo__texto {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.5;
+
+  span {
+    color: $amarelo;
+  }
+}
+
+@media (max-width: 1024px) {
+  .eventos__lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .sobre__container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .sobre__foto {
+    // Deixa 16px de sobra à direita para a moldura amarela não vazar da tela
+    max-width: 420px;
+    width: calc(100% - 16px);
+    margin: 0 auto 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .diferenciais {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre__adesivo {
+    left: 8px;
+  }
+
+  .sobre__paragrafo {
+    font-size: 1.02rem;
+  }
+
+  .sobre__anos {
+    right: -6px;
+    width: 92px;
+    height: 92px;
+    font-size: 0.75rem;
+
+    strong {
+      font-size: 2.1rem;
+    }
+  }
+
+  .eventos__lista {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .evento {
+    padding: 26px 20px;
+  }
+
+  .objetivo {
+    padding: 0 16px 40px;
+  }
+
+  .objetivo__caixa {
+    padding: 36px 22px;
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evento {
+    transition: none;
+  }
+}
+
+.final {
+  @include secao-final;
+}
+
+.final__container {
+  @include container;
+}

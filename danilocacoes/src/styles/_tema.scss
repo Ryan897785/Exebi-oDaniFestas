@@ -1,0 +1,158 @@
+// Cores e estilos compartilhados por todas as partes do site.
+// Para usar num componente: @use 'tema' as *;
+
+$roxo-escuro: #3d0a66;
+$roxo: #6a1b9a;
+$rosa: #e91e84;
+$lilas-fundo: #f4e9fb;
+$verde: #1fae4b;
+$verde-escuro: #178a3b;
+$amarelo: #ffc61a;
+$amarelo-escuro: #c99400;
+$branco: #ffffff;
+
+$largura-max: 1160px;
+
+// Espaçamento padrão de cada seção da página
+@mixin secao {
+  padding: 88px 24px;
+
+  @media (max-width: 640px) {
+    padding: 60px 16px;
+  }
+}
+
+// Faixa final das páginas (chamada de orçamento)
+@mixin secao-final {
+  padding: 0 24px 88px;
+  background-color: $branco;
+
+  @media (max-width: 640px) {
+    padding: 0 16px 60px;
+  }
+}
+
+@mixin container {
+  max-width: $largura-max;
+  margin: 0 auto;
+}
+
+// Título das seções: selo rosa + título grande + texto de apoio.
+// Use $claro: true quando a seção tiver fundo escuro.
+@mixin titulo-secao($claro: false) {
+  .titulo-secao {
+    max-width: 640px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  .titulo-secao__selo {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background-color: $rosa;
+    color: $branco;
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    box-shadow: 0 4px 0 $roxo-escuro;
+  }
+
+  .titulo-secao__titulo {
+    margin: 18px 0 12px;
+    font-size: clamp(2rem, 4.5vw, 2.9rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: if($claro, $branco, $roxo-escuro);
+
+    span {
+      color: if($claro, $amarelo, $rosa);
+    }
+  }
+
+  .titulo-secao__texto {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: if($claro, rgba(255, 255, 255, 0.85), $roxo);
+  }
+}
+
+// Botão verde do WhatsApp
+@mixin botao-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: $verde;
+  color: $branco;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(31, 174, 75, 0.35);
+  transition: transform 0.2s, background-color 0.2s;
+
+  i {
+    font-size: 1.4rem;
+  }
+
+  &:hover {
+    background-color: $verde-escuro;
+  }
+
+  // Só "levanta" o botão em aparelhos com mouse (no toque o efeito fica preso)
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Grade de cards dos brinquedos
+@mixin grade-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  // min() evita que o card passe da tela em celulares bem estreitos
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 28px;
+
+  @media (max-width: 640px) {
+    gap: 20px;
+  }
+
+  // Celular: 2 cards por linha (o card fica compacto sozinho, ver card-brinquedo.scss).
+  // Em telas bem estreitas (< 360px) volta para 1 por linha.
+  @media (min-width: 360px) and (max-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+// Botão rosa (ações dentro do site, ex: "Ver todos os brinquedos")
+@mixin botao-rosa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  background-color: $rosa;
+  color: $branco;
+  font-weight: 900;
+  font-size: 1.05rem;
+  text-decoration: none;
+  box-shadow: 0 5px 0 $roxo-escuro;
+  transition: transform 0.2s;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}

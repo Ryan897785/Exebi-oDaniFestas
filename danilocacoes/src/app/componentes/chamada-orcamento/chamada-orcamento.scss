@@ -1,0 +1,56 @@
+@use 'tema' as *;
+
+:host {
+  display: block;
+}
+
+.chamada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 40px;
+  border-radius: 28px;
+  background-color: $roxo-escuro;
+  background-image: linear-gradient(90deg, $roxo-escuro, $roxo);
+  box-shadow: 0 6px 0 $amarelo;
+}
+
+.chamada__titulo {
+  margin: 0 0 4px;
+  color: $amarelo;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 900;
+}
+
+.chamada__texto {
+  margin: 0;
+  color: $branco;
+  font-weight: 700;
+}
+
+.chamada__botao {
+  @include botao-whatsapp;
+  padding: 16px 32px;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 800px) {
+  .chamada {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chamada {
+    padding: 26px 18px;
+    border-radius: 22px;
+  }
+
+  .chamada__botao {
+    width: 100%;
+    white-space: normal;
+  }
+}

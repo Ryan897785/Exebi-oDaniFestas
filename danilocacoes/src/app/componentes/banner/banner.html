@@ -1,0 +1,73 @@
+<section
+  
+  class="banner"
+  aria-roledescription="carrossel"
+  aria-label="Destaques"
+  (mouseenter)="pararAutoplay()"
+  (mouseleave)="iniciarAutoplay()"
+  (focusin)="pararAutoplay()"
+  (focusout)="iniciarAutoplay()"
+  (touchstart)="inicioToque($event)"
+  (touchend)="fimToque($event)"
+>
+  @for (slide of slides; track slide.imagem; let i = $index) {
+    <div
+      class="banner__slide"
+      [class.banner__slide--ativo]="atual() === i"
+      role="group"
+      aria-roledescription="slide"
+      [attr.aria-label]="(i + 1) + ' de ' + slides.length"
+      [attr.aria-hidden]="atual() !== i"
+      [inert]="atual() !== i"
+    >
+      <!-- Foto de fundo, ocupando o lado direito (computador) ou a parte de cima (celular) -->
+      <img
+        class="banner__img"
+        [src]="slide.imagem"
+        [alt]="slide.alt"
+        [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="i === 0 ? 'high' : null"
+      />
+
+      <div class="banner__conteudo">
+        <h1 class="banner__titulo">
+          <span class="banner__titulo-linha">{{ slide.titulo }}</span>
+          <span class="banner__titulo-linha banner__titulo-linha--destaque">{{ slide.destaque }}</span>
+          <span class="banner__faixa">{{ slide.faixa }}</span>
+        </h1>
+
+        <p class="banner__subtitulo">{{ slide.subtitulo }}</p>
+
+        <a
+          class="banner__cta"
+          [href]="linkWhatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="banner__cta-icone"><i class="fa-brands fa-whatsapp"></i></span>
+          Solicite seu Orçamento
+        </a>
+      </div>
+    </div>
+  }
+
+  <button class="banner__seta banner__seta--esq" type="button" aria-label="Slide anterior" (click)="anterior()">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+  <button class="banner__seta banner__seta--dir" type="button" aria-label="Próximo slide" (click)="proximo()">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+
+  <div class="banner__pontos">
+    @for (slide of slides; track slide.imagem; let i = $index) {
+      <button
+        type="button"
+        class="banner__ponto"
+        [class.banner__ponto--ativo]="atual() === i"
+        [attr.aria-label]="'Ir para o slide ' + (i + 1)"
+        [attr.aria-current]="atual() === i"
+        (click)="irPara(i)"
+      ></button>
+    }
+  </div>
+</section>

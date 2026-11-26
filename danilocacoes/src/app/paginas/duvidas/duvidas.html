@@ -1,0 +1,32 @@
+<app-cabecalho-pagina
+  titulo="Dúvidas"
+  subtitulo="Separamos as perguntas mais comuns de quem vai alugar com a gente."
+/>
+
+<section class="duvidas">
+  <div class="duvidas__container">
+    <header class="titulo-secao">
+      <span class="titulo-secao__selo">Dúvidas</span>
+      <h2 class="titulo-secao__titulo">Perguntas <span>frequentes</span></h2>
+      <p class="titulo-secao__texto">Tudo o que você precisa saber antes de alugar.</p>
+    </header>
+
+    <div class="lista">
+      @for (item of perguntas; track item.pergunta; let primeiro = $first) {
+        <details class="pergunta" [open]="primeiro">
+          <summary class="pergunta__titulo">
+            {{ item.pergunta }}
+            <span class="pergunta__icone" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+          </summary>
+          <p class="pergunta__resposta">{{ item.resposta }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final__container">
+    <app-chamada-orcamento titulo="Ainda ficou com dúvida?" texto="Chame no WhatsApp que a gente responde rapidinho!" />
+  </div>
+</section>

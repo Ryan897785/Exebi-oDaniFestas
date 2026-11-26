@@ -1,0 +1,25 @@
+<app-banner />
+
+<!-- Brinquedos em destaque -->
+<section class="secao">
+  <div class="container">
+    <header class="titulo-secao">
+      <span class="titulo-secao__selo">Mais pedidos</span>
+      <h2 class="titulo-secao__titulo">Os <span>queridinhos</span> da criançada</h2>
+      <p class="titulo-secao__texto">Alguns dos brinquedos que mais fazem sucesso nas festas.</p>
+    </header>
+
+    <ul class="grade">
+      @for (brinquedo of destaques; track brinquedo.id) {
+        <li><app-card-brinquedo [brinquedo]="brinquedo" /></li>
+      }
+    </ul>
+
+    <div class="ver-todos">
+      <a class="botao-rosa" routerLink="/brinquedos">
+        Ver todos os brinquedos
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,295 @@
+@use 'tema' as *;
+
+// Estilos apenas do topo (faixa de informações, logo e menu)
+
+// O host não gera caixa própria, assim o header continua "sticky" em relação à página toda
+:host {
+  display: contents;
+}
+
+.topbar {
+  background-color: $roxo-escuro;
+  background-image: linear-gradient(90deg, $roxo-escuro, $roxo);
+  color: $branco;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.topbar__container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar__info {
+  display: flex;
+  gap: 28px;
+}
+
+.topbar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.topbar__link {
+  color: $branco;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $amarelo;
+  }
+}
+
+.topbar__redes {
+  display: flex;
+  gap: 16px;
+
+  a {
+    color: $branco;
+    font-size: 1rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $amarelo;
+    }
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: $branco;
+  border-bottom: 3px solid $amarelo;
+  box-shadow: 0 2px 12px rgba(61, 10, 102, 0.15);
+}
+
+.header__container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.logo__img {
+  width: 84px;
+  height: 84px;
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.nav__link {
+  color: $roxo-escuro;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover {
+    background-color: $lilas-fundo;
+  }
+}
+
+.nav__link--ativo {
+  background-color: $rosa;
+  color: $branco;
+  box-shadow: 0 4px 10px rgba(233, 30, 132, 0.3);
+
+  &:hover {
+    background-color: $rosa;
+  }
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  // Área de toque confortável (mínimo recomendado: 44px)
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+
+  span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: $roxo-escuro;
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.2s;
+  }
+
+  // Vira um "X" quando o menu está aberto
+  &[aria-expanded='true'] {
+    background-color: $lilas-fundo;
+
+    span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .header__container {
+    gap: 12px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    order: -1;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 18px;
+    padding: 16px 24px 24px;
+    background-color: $branco;
+    border-bottom: 3px solid $amarelo;
+    box-shadow: 0 12px 24px rgba(61, 10, 102, 0.18);
+    // Se a tela for baixa (celular deitado), o menu rola em vez de sumir
+    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+
+  .nav__links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .nav__link {
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    text-align: center;
+  }
+
+  .nav--aberto {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  // No celular a faixa do topo fica numa linha só: as redes sociais já estão no rodapé
+  .topbar__horario,
+  .topbar__redes {
+    display: none;
+  }
+
+  .topbar__container {
+    justify-content: center;
+  }
+
+  .topbar__container,
+  .header__container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  // Logo menor no celular para o topo fixo ocupar menos espaço da tela
+  .logo__img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .nav {
+    padding: 12px 16px 20px;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar__container {
+    padding: 6px 16px;
+  }
+
+  .topbar__info {
+    gap: 18px;
+  }
+}
+
+// Fundo escurecido atrás do menu aberto; tocar nele fecha o menu
+.fundo-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background-color: rgba(61, 10, 102, 0.45);
+  animation: aparecer 0.2s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}
+
+@media (min-width: 1025px) {
+  .fundo-menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundo-menu {
+    animation: none;
+  }
+}
+
+// Itens do menu que ainda não têm página: mesmo visual, mas não navegam
+.nav__link--sem-pagina {
+  cursor: pointer;
+}

@@ -1,0 +1,19 @@
+<section class="cabecalho">
+  <div class="cabecalho__container">
+    <nav class="trilha" aria-label="Você está em">
+      <a routerLink="/">Início</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      @if (paiTexto()) {
+        <a [routerLink]="paiRota()">{{ paiTexto() }}</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      }
+      <span aria-current="page">{{ titulo() }}</span>
+    </nav>
+
+    <h1 class="cabecalho__titulo">{{ titulo() }}</h1>
+
+    @if (subtitulo()) {
+      <p class="cabecalho__subtitulo">{{ subtitulo() }}</p>
+    }
+  </div>
+</section>

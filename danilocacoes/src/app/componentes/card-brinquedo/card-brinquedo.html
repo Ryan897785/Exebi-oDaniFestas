@@ -1,0 +1,28 @@
+<article class="card">
+  <a class="card__foto" [routerLink]="['/brinquedos', brinquedo().id]" tabindex="-1" aria-hidden="true">
+    <img class="card__img" [src]="brinquedo().imagem" [alt]="brinquedo().alt" loading="lazy" />
+    <span class="card__categoria">{{ brinquedo().categoria }}</span>
+  </a>
+
+  <div class="card__corpo">
+    <h3 class="card__nome">
+      <a [routerLink]="['/brinquedos', brinquedo().id]">{{ brinquedo().nome }}</a>
+    </h3>
+    <p class="card__descricao">{{ brinquedo().descricao }}</p>
+
+    @if (brinquedo().medidas) {
+      <p class="card__info">
+        <i class="fa-solid fa-ruler-combined"></i>
+        {{ brinquedo().medidas }}
+      </p>
+    }
+
+    <div class="card__acoes">
+      <a class="card__detalhes" [routerLink]="['/brinquedos', brinquedo().id]">Ver detalhes</a>
+      <a class="card__botao" [href]="linkOrcamento()" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+        Quero este
+      </a>
+    </div>
+  </div>
+</article>

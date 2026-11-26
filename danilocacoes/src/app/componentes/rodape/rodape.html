@@ -1,0 +1,45 @@
+<footer class="rodape">
+  <div class="rodape__container">
+    <div class="rodape__marca">
+      <img class="rodape__logo" src="logo/logo-sem-fundo.png" alt="Logo Dani Festas Locações" loading="lazy" />
+      <p class="rodape__texto">
+        Aluguel de brinquedos para festas em {{ cidade }} e região. Diversão com segurança e muita alegria!
+      </p>
+      <div class="rodape__redes">
+        @for (rede of redes; track rede.nome) {
+          <a [href]="rede.link" [attr.aria-label]="rede.nome" target="_blank" rel="noopener noreferrer">
+            <i [class]="rede.icone"></i>
+          </a>
+        }
+      </div>
+    </div>
+
+    <nav class="rodape__coluna" aria-label="Rodapé">
+      <h2 class="rodape__titulo">Navegação</h2>
+      <ul class="rodape__lista">
+        @for (link of links; track link.rota) {
+          @if (link.semPagina) {
+            <li><a class="rodape__sem-pagina" aria-disabled="true">{{ link.texto }}</a></li>
+          } @else {
+            <li><a [routerLink]="link.rota">{{ link.texto }}</a></li>
+          }
+        }
+      </ul>
+    </nav>
+
+    <div class="rodape__coluna">
+      <h2 class="rodape__titulo">Contato</h2>
+      <ul class="rodape__lista">
+        <li>
+          <a [href]="linkWhatsapp" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i> {{ telefone }}
+          </a>
+        </li>
+        <li><i class="fa-solid fa-location-dot"></i> {{ cidade }} e região</li>
+        <li><i class="fa-regular fa-clock"></i> {{ horario }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="rodape__copy">© {{ ano }} Dani Festas Locações. Todos os direitos reservados.</p>
+</footer>

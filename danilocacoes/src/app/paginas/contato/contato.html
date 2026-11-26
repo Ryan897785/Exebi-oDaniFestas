@@ -1,0 +1,83 @@
+<app-cabecalho-pagina
+  titulo="Contato"
+  subtitulo="Bora fazer a sua festa? Chame a gente e receba seu orçamento sem compromisso."
+/>
+
+<section class="contato">
+  <div class="contato__container">
+    <div class="contato__grade">
+      <a class="info info--whatsapp" [href]="linkWhatsapp" target="_blank" rel="noopener noreferrer">
+        <span class="info__icone"><i class="fa-brands fa-whatsapp"></i></span>
+        <span class="info__rotulo">WhatsApp</span>
+        <span class="info__valor">{{ telefone }}</span>
+      </a>
+
+      <div class="info">
+        <span class="info__icone"><i class="fa-solid fa-location-dot"></i></span>
+        <span class="info__rotulo">Onde estamos</span>
+        <span class="info__valor">{{ cidade }} e região</span>
+      </div>
+
+      <div class="info">
+        <span class="info__icone"><i class="fa-regular fa-clock"></i></span>
+        <span class="info__rotulo">Atendimento</span>
+        <span class="info__valor">{{ horario }}</span>
+      </div>
+    </div>
+
+    <form class="formulario" (ngSubmit)="enviar()" novalidate>
+      <h2 class="formulario__titulo">Peça seu orçamento</h2>
+      <p class="formulario__texto">
+        Preencha os dados abaixo e clique em enviar: a mensagem já vai pronta para o nosso WhatsApp.
+      </p>
+
+      <div class="formulario__linha">
+        <label class="campo">
+          <span class="campo__rotulo">Seu nome *</span>
+          <input type="text" name="nome" [(ngModel)]="nome" autocomplete="name" required
+            [class.campo--erro]="enviado() && !nome().trim()" />
+          @if (enviado() && !nome().trim()) {
+            <span class="campo__erro">Informe o seu nome.</span>
+          }
+        </label>
+
+        <label class="campo">
+          <span class="campo__rotulo">Data da festa *</span>
+          <input type="date" name="data" [(ngModel)]="data" [min]="hoje" required
+            [class.campo--erro]="enviado() && !data()" />
+          @if (enviado() && !data()) {
+            <span class="campo__erro">Escolha a data da festa.</span>
+          }
+        </label>
+      </div>
+
+      <label class="campo">
+        <span class="campo__rotulo">Bairro / cidade da festa</span>
+        <input type="text" name="bairro" [(ngModel)]="bairro" placeholder="Ex: Campolim, Sorocaba" />
+      </label>
+
+      <fieldset class="campo escolhas">
+        <legend class="campo__rotulo">Quais brinquedos te interessam?</legend>
+        <div class="escolhas__lista">
+          @for (b of brinquedos; track b.id) {
+            <label class="escolha" [class.escolha--ativa]="escolhidos().includes(b.nome)">
+              <input type="checkbox" [checked]="escolhidos().includes(b.nome)" (change)="alternarBrinquedo(b.nome)" />
+              {{ b.nome }}
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <label class="campo">
+        <span class="campo__rotulo">Mensagem</span>
+        <textarea name="mensagem" rows="4" [(ngModel)]="mensagem"
+          placeholder="Conte mais sobre a festa: horário, quantidade de crianças..."></textarea>
+      </label>
+
+      <button class="formulario__botao" type="submit">
+        <i class="fa-brands fa-whatsapp"></i>
+        Enviar pelo WhatsApp
+      </button>
+    </form>
+  </div>
+</section>

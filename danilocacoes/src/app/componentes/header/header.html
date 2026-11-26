@@ -1,0 +1,74 @@
+<div class="topbar">
+  <div class="topbar__container">
+    <div class="topbar__info">
+      <span class="topbar__item">
+        <i class="fa-solid fa-location-dot"></i>
+        {{ cidade }}
+      </span>
+      <a class="topbar__item topbar__link" [href]="linkWhatsapp" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+        {{ telefone }}
+      </a>
+      <span class="topbar__item topbar__horario">
+        <i class="fa-regular fa-clock"></i>
+        Atendimento: {{ horario }}
+      </span>
+    </div>
+
+    <div class="topbar__redes">
+      @for (rede of redes; track rede.nome) {
+        <a [href]="rede.link" [attr.aria-label]="rede.nome" target="_blank" rel="noopener noreferrer">
+          <i [class]="rede.icone"></i>
+        </a>
+      }
+    </div>
+  </div>
+</div>
+
+@if (menuAberto()) {
+  <div class="fundo-menu" aria-hidden="true" (click)="fecharMenu()"></div>
+}
+
+<header class="header">
+  <div class="header__container">
+    <a routerLink="/" class="logo" (click)="fecharMenu()">
+      <img class="logo__img" src="logo/logo-sem-fundo.png" alt="Logo Dani Festas Locações - ir para o início" />
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-label]="menuAberto() ? 'Fechar menu' : 'Abrir menu'"
+      [attr.aria-expanded]="menuAberto()"
+      (click)="alternarMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" [class.nav--aberto]="menuAberto()">
+      <div class="nav__links">
+        @for (link of links; track link.rota) {
+          @if (link.semPagina) {
+            <!-- Botão sem página ainda: aparece, mas não navega -->
+            <a class="nav__link nav__link--sem-pagina" aria-disabled="true" (click)="fecharMenu()">
+              {{ link.texto }}
+            </a>
+          } @else {
+          <a
+            [routerLink]="link.rota"
+            class="nav__link"
+            routerLinkActive="nav__link--ativo"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: link.rota === '/' }"
+            (click)="fecharMenu()"
+          >
+            {{ link.texto }}
+          </a>
+          }
+        }
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,96 @@
+<app-cabecalho-pagina
+  titulo="Sobre Nós"
+  subtitulo="Conheça a Dani Festas Locações e o nosso jeito de fazer festa."
+/>
+
+<!-- Nossa história -->
+<section class="sobre">
+  <div class="sobre__container">
+    <div class="sobre__texto">
+      <header class="titulo-secao">
+        <span class="titulo-secao__selo">Nossa história</span>
+        <h2 class="titulo-secao__titulo">Há {{ anosDeEmpresa }} anos levando <span>alegria</span> para as festas</h2>
+      </header>
+
+      <p class="sobre__paragrafo">
+        A <strong>Dani Festas Locações</strong> está há <strong>{{ anosDeEmpresa }} anos</strong> levando diversão,
+        alegria e momentos especiais aos nossos clientes em {{ cidade }} e região.
+      </p>
+
+      <h3 class="sobre__subtitulo">Experiência e compromisso</h3>
+      <p class="sobre__paragrafo">
+        Trabalhamos com dedicação, qualidade e responsabilidade para proporcionar a melhor
+        experiência em cada evento. Cuidamos de tudo, da entrega à retirada, para que a sua única
+        preocupação seja se divertir.
+      </p>
+
+      <ul class="diferenciais">
+        @for (item of diferenciais; track item.titulo) {
+          <li class="diferencial">
+            <span class="diferencial__icone"><i [class]="item.icone"></i></span>
+            <div>
+              <h4 class="diferencial__titulo">{{ item.titulo }}</h4>
+              <p class="diferencial__texto">{{ item.texto }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="sobre__foto">
+      <img
+        class="sobre__img"
+        src="imagens/Gemini_Generated_Image_absf9cabsf9cabsf.jpg"
+        alt="Carrinho de pipoca da Dani Locações em uma festa infantil com balões e brinquedos ao fundo"
+        loading="lazy"
+      />
+      <span class="sobre__adesivo">
+        <i class="fa-solid fa-star"></i>
+        Festa feliz!
+      </span>
+      <span class="sobre__anos">
+        <strong>{{ anosDeEmpresa }}</strong>
+        anos de festa
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- Tipos de eventos -->
+<section class="eventos">
+  <div class="eventos__container">
+    <header class="titulo-secao">
+      <span class="titulo-secao__selo">Para todos os eventos</span>
+      <h2 class="titulo-secao__titulo">Da festinha em casa ao <span>grande evento</span></h2>
+      <p class="titulo-secao__texto">Atendemos desde pequenas comemorações até grandes eventos.</p>
+    </header>
+
+    <ul class="eventos__lista">
+      @for (evento of eventos; track evento.titulo) {
+        <li class="evento">
+          <span class="evento__icone"><i [class]="evento.icone"></i></span>
+          <h3 class="evento__titulo">{{ evento.titulo }}</h3>
+          <p class="evento__texto">{{ evento.texto }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Nosso objetivo -->
+<section class="objetivo">
+  <div class="objetivo__caixa">
+    <span class="objetivo__icone" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+    <h2 class="objetivo__titulo">Nosso objetivo</h2>
+    <p class="objetivo__texto">
+      Proporcionar momentos de <span>diversão</span>, <span>alegria</span> e <span>entretenimento</span>
+      para pessoas de todas as idades.
+    </p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final__container">
+    <app-chamada-orcamento />
+  </div>
+</section>
