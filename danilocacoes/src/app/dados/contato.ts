@@ -22,7 +22,7 @@ export const LINKS_MENU = [
   // Quando a página ficar pronta, apague o "semPagina: true" e crie a rota em app-routing-module.ts
   { rota: '/sobre', texto: 'Sobre Nós' },
   { rota: '/depoimentos', texto: 'Depoimentos' },
-  { rota: '/duvidas', texto: 'Dúvidas', semPagina: true },
+  { rota: '/duvidas', texto: 'Dúvidas' },
   { rota: '/contato', texto: 'Contato', semPagina: true },
 ];
 
