@@ -22,7 +22,7 @@ describe('App', () => {
       'Sobre Nós',
       'Depoimentos',
       'Dúvidas',
-      'Contato',
+      'Orçamento',
     ]);
   });
 });

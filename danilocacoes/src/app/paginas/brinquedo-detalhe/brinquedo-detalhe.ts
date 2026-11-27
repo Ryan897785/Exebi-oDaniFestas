@@ -4,7 +4,6 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
 import { BRINQUEDOS, buscarBrinquedo } from '../../dados/brinquedos';
-import { criarLinkWhatsapp } from '../../dados/contato';
 
 @Component({
   selector: 'app-brinquedo-detalhe',
@@ -22,13 +21,6 @@ export class BrinquedoDetalhe {
     const atual = this.brinquedo();
     if (!atual) return [];
     return BRINQUEDOS.filter((b) => b.categoria === atual.categoria && b.id !== atual.id).slice(0, 3);
-  });
-
-  protected readonly linkOrcamento = computed(() => {
-    const atual = this.brinquedo();
-    return criarLinkWhatsapp(
-      atual ? `Olá! Vim pelo site e gostaria de um orçamento do ${atual.nome}.` : undefined,
-    );
   });
 
   constructor() {

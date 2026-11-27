@@ -7,6 +7,7 @@ import { NaoEncontrada } from './paginas/nao-encontrada/nao-encontrada';
 import { Sobre } from './paginas/sobre/sobre';
 import { Depoimentos } from './paginas/depoimentos/depoimentos';
 import { Duvidas } from './paginas/duvidas/duvidas';
+import { Orcamento } from './paginas/orcamento/orcamento';
 
 // Cada item do menu abre uma página (rota) diferente
 const routes: Routes = [
@@ -16,6 +17,7 @@ const routes: Routes = [
   { path: 'sobre', component: Sobre, title: 'Sobre Nós | Dani Festas Locações' },
   { path: 'depoimentos', component: Depoimentos, title: 'Depoimentos | Dani Festas Locações' },
   { path: 'duvidas', component: Duvidas, title: 'Dúvidas | Dani Festas Locações' },
+  { path: 'orcamento', component: Orcamento, title: 'Orçamento | Dani Festas Locações' },
   { path: '**', component: NaoEncontrada, title: 'Página não encontrada | Dani Festas Locações' },
 ];
 

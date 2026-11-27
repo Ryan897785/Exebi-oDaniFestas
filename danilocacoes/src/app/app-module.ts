@@ -17,11 +17,10 @@ import { WhatsappFlutuante } from './componentes/whatsapp-flutuante/whatsapp-flu
 import { Inicio } from './paginas/inicio/inicio';
 import { Brinquedos } from './paginas/brinquedos/brinquedos';
 import { BrinquedoDetalhe } from './paginas/brinquedo-detalhe/brinquedo-detalhe';
-// Páginas que o parceiro vai terminar: continuam declaradas, mas sem rota e fora do menu
 import { Sobre } from './paginas/sobre/sobre';
 import { Depoimentos } from './paginas/depoimentos/depoimentos';
 import { Duvidas } from './paginas/duvidas/duvidas';
-import { Contato } from './paginas/contato/contato';
+import { Orcamento } from './paginas/orcamento/orcamento';
 import { NaoEncontrada } from './paginas/nao-encontrada/nao-encontrada';
 
 @NgModule({
@@ -40,7 +39,7 @@ import { NaoEncontrada } from './paginas/nao-encontrada/nao-encontrada';
     Sobre,
     Depoimentos,
     Duvidas,
-    Contato,
+    Orcamento,
     NaoEncontrada,
   ],
   imports: [BrowserModule, FormsModule, AppRoutingModule],

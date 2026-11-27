@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
-import { criarLinkWhatsapp } from '../../dados/contato';
 
 interface Slide {
   imagem: string;
@@ -17,8 +16,6 @@ interface Slide {
   templateUrl: './banner.html',
 })
 export class Banner implements OnInit, OnDestroy {
-  protected readonly linkWhatsapp = criarLinkWhatsapp();
-
   protected readonly slides: Slide[] = [
     {
       imagem: 'imagens/Gemini_Generated_Image_46nzn846nzn846nz.jpg',
@@ -71,10 +68,10 @@ export class Banner implements OnInit, OnDestroy {
     {
       imagem: 'imagens/Gemini_Generated_Image_gx8cc0gx8cc0gx8c.jpeg',
       alt: 'Dois meninos brincando com bastões de espuma em cima de pedestais numa arena inflável colorida',
-      titulo: 'Arena',
-      destaque: 'Gladiador',
+      titulo: 'Guerra de',
+      destaque: 'Cotonete',
       faixa: 'quem fica de pé?',
-      subtitulo: 'Disputa divertida com bastões de espuma, sem ninguém se machucar.',
+      subtitulo: 'Disputa divertida com cotonetes gigantes de espuma, sem ninguém se machucar.',
     },
     {
       imagem: 'imagens/Gemini_Generated_Image_4u4pvy4u4pvy4u4p.jpg',

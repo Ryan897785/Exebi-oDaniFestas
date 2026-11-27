@@ -12,8 +12,8 @@
     </header>
 
     <div class="lista">
-      @for (item of perguntas; track item.pergunta; let primeiro = $first) {
-        <details class="pergunta" [open]="primeiro">
+      @for (item of perguntas; track item.pergunta) {
+        <details class="pergunta">
           <summary class="pergunta__titulo">
             {{ item.pergunta }}
             <span class="pergunta__icone" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>

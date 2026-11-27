@@ -95,13 +95,13 @@ export const BRINQUEDOS: Brinquedo[] = [
     idade: 'De 3 a 10 anos',
   },
   {
-    id: 'arena-gladiador',
-    nome: 'Arena Gladiador',
+    id: 'guerra-de-cotonete',
+    nome: 'Guerra de Cotonete',
     categoria: 'Infláveis',
     imagem: 'imagens/Gemini_Generated_Image_gx8cc0gx8cc0gx8c.jpeg',
     alt: 'Dois meninos brincando com bastões de espuma em cima de pedestais numa arena inflável colorida',
-    descricao: 'Arena inflável com pedestais e bastões de espuma: quem cair primeiro perde! Muita risada garantida.',
-    detalhes: ['Bastões de espuma macios', 'Piso inflável para quedas seguras', 'Bordas altas em toda a volta'],
+    descricao: 'Arena inflável com pedestais e cotonetes gigantes de espuma: quem cair primeiro perde! Muita risada garantida.',
+    detalhes: ['Cotonetes gigantes de espuma macia', 'Piso inflável para quedas seguras', 'Bordas altas em toda a volta'],
     idade: 'A partir de 5 anos',
   },
   {

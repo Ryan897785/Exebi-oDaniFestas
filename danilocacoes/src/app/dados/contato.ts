@@ -15,7 +15,7 @@ export const REDES_SOCIAIS = [
 ];
 
 // Itens do menu (topo e rodapé)
-export const LINKS_MENU = [
+export const LINKS_MENU: { rota: string; texto: string; semPagina?: boolean }[] = [
   { rota: '/', texto: 'Início' },
   { rota: '/brinquedos', texto: 'Brinquedos' },
   // semPagina: true -> o botão aparece no menu, mas ainda não leva a lugar nenhum.
@@ -23,7 +23,7 @@ export const LINKS_MENU = [
   { rota: '/sobre', texto: 'Sobre Nós' },
   { rota: '/depoimentos', texto: 'Depoimentos' },
   { rota: '/duvidas', texto: 'Dúvidas' },
-  { rota: '/contato', texto: 'Contato', semPagina: true },
+  { rota: '/orcamento', texto: 'Orçamento' },
 ];
 
 export function criarLinkWhatsapp(

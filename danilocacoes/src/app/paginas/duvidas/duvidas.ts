@@ -13,7 +13,7 @@ export class Duvidas {
     {
       pergunta: 'Como faço um orçamento?',
       resposta:
-        'É só chamar a gente no WhatsApp! Conte a data, o endereço da festa e quais brinquedos você quer que respondemos rapidinho.',
+        'É só chamar a gente no WhatsApp! Conte a data, o endereço da festa e quais brinquedos você quer, que a gente responde rapidinho.',
     },
     {
       pergunta: 'Quais regiões vocês atendem?',

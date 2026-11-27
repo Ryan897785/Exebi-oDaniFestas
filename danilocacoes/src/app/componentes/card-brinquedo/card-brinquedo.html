@@ -19,7 +19,8 @@
 
     <div class="card__acoes">
       <a class="card__detalhes" [routerLink]="['/brinquedos', brinquedo().id]">Ver detalhes</a>
-      <a class="card__botao" [href]="linkOrcamento()" target="_blank" rel="noopener noreferrer">
+      <!-- Leva para o Orçamento com este brinquedo já marcado -->
+      <a class="card__botao" routerLink="/orcamento" [queryParams]="{ brinquedo: brinquedo().id }">
         <i class="fa-brands fa-whatsapp"></i>
         Quero este
       </a>

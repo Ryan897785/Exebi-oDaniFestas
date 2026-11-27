@@ -38,7 +38,8 @@
         </dl>
 
         <div class="detalhe__acoes">
-          <a class="detalhe__botao" [href]="linkOrcamento()" target="_blank" rel="noopener noreferrer">
+          <!-- Leva para o Orçamento com este brinquedo já marcado -->
+          <a class="detalhe__botao" routerLink="/orcamento" [queryParams]="{ brinquedo: b.id }">
             <i class="fa-brands fa-whatsapp"></i>
             Pedir orçamento deste brinquedo
           </a>

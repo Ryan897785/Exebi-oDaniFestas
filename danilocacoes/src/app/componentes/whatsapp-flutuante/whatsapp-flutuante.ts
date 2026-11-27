@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { criarLinkWhatsapp } from '../../dados/contato';
 
-// Botão verde do WhatsApp que fica fixo no canto da tela em todas as páginas
+// Botão verde fixo no canto da tela em todas as páginas: leva para o formulário de Orçamento,
+// e de lá a pessoa envia tudo pelo WhatsApp
 @Component({
   selector: 'app-whatsapp-flutuante',
   standalone: false,
   template: `
-    <a class="flutuante" [href]="linkWhatsapp" target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp">
+    <a class="flutuante" routerLink="/orcamento" aria-label="Pedir orçamento">
       <i class="fa-brands fa-whatsapp"></i>
     </a>
   `,
@@ -51,6 +51,4 @@ import { criarLinkWhatsapp } from '../../dados/contato';
     }
   `,
 })
-export class WhatsappFlutuante {
-  protected readonly linkWhatsapp = criarLinkWhatsapp();
-}
+export class WhatsappFlutuante {}
