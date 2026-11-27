@@ -43,6 +43,16 @@ export const BRINQUEDOS: Brinquedo[] = [
     destaque: true,
   },
   {
+    id: 'tobo-agua',
+    nome: 'Tobo Água',
+    categoria: 'Infláveis',
+    imagem: 'imagens/tobo-agua.jpg',
+    alt: 'Tobogã inflável verde, azul, laranja e vermelho montado na beira de uma piscina',
+    descricao: 'Tobogã inflável colorido que desce direto na piscina. Refresco e diversão no calor!',
+    detalhes: ['Escada com apoios para subir', 'Descida que termina dentro da piscina', 'Laterais altas e acolchoadas'],
+    idade: 'A partir de 4 anos',
+  },
+  {
     id: 'pula-pula-castelo',
     nome: 'Pula-Pula Castelo',
     categoria: 'Infláveis',
