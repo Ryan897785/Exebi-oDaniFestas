@@ -5,6 +5,7 @@ import { Brinquedos } from './paginas/brinquedos/brinquedos';
 import { BrinquedoDetalhe } from './paginas/brinquedo-detalhe/brinquedo-detalhe';
 import { NaoEncontrada } from './paginas/nao-encontrada/nao-encontrada';
 import { Sobre } from './paginas/sobre/sobre';
+import { Depoimentos } from './paginas/depoimentos/depoimentos';
 
 // Cada item do menu abre uma página (rota) diferente
 const routes: Routes = [
@@ -12,6 +13,7 @@ const routes: Routes = [
   { path: 'brinquedos', component: Brinquedos, title: 'Brinquedos | Dani Festas Locações' },
   { path: 'brinquedos/:id', component: BrinquedoDetalhe, title: 'Brinquedo | Dani Festas Locações' },
   { path: 'sobre', component: Sobre, title: 'Sobre Nós | Dani Festas Locações' },
+  { path: 'depoimentos', component: Depoimentos, title: 'Depoimentos | Dani Festas Locações' },
   { path: '**', component: NaoEncontrada, title: 'Página não encontrada | Dani Festas Locações' },
 ];
 

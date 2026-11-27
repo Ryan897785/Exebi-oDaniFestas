@@ -18,22 +18,22 @@ export class Depoimentos {
   // antes de colocar o site no ar.
   protected readonly depoimentos: Depoimento[] = [
     {
-      nome: 'Nome do cliente (exemplo)',
+      nome: 'Cliente (exemplo)',
       festa: 'Aniversário de 5 anos',
       texto:
-        'Exemplo de depoimento: as crianças não saíram do pula-pula! Chegaram no horário, montaram tudo e foram super atenciosos.',
+        'As crianças não saíram do pula-pula castelo a tarde inteira! Chegaram antes do horário, montaram tudo rapidinho e ainda explicaram os cuidados. Recomendo demais.',
     },
     {
-      nome: 'Nome do cliente (exemplo)',
+      nome: 'Cliente (exemplo)',
       festa: 'Festa no condomínio',
       texto:
-        'Exemplo de depoimento: o tobogã foi o sucesso da festa. Brinquedo limpinho e atendimento rápido pelo WhatsApp.',
+        'O tobogã inflável foi o sucesso da festa, teve fila o dia todo. Brinquedo limpinho e o atendimento pelo WhatsApp foi muito rápido.',
     },
     {
-      nome: 'Nome do cliente (exemplo)',
+      nome: 'Cliente (exemplo)',
       festa: 'Aniversário de 8 anos',
       texto:
-        'Exemplo de depoimento: alugamos a cama elástica e o carrinho de pipoca. Tudo perfeito, já vou alugar de novo!',
+        'Alugamos a cama elástica e o carrinho de pipoca. Tudo chegou certinho e os convidados adoraram a pipoca feita na hora. Já vou alugar de novo!',
     },
   ];
 

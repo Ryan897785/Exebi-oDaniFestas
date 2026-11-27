@@ -21,7 +21,7 @@ export const LINKS_MENU = [
   // semPagina: true -> o botão aparece no menu, mas ainda não leva a lugar nenhum.
   // Quando a página ficar pronta, apague o "semPagina: true" e crie a rota em app-routing-module.ts
   { rota: '/sobre', texto: 'Sobre Nós' },
-  { rota: '/depoimentos', texto: 'Depoimentos', semPagina: true },
+  { rota: '/depoimentos', texto: 'Depoimentos' },
   { rota: '/duvidas', texto: 'Dúvidas', semPagina: true },
   { rota: '/contato', texto: 'Contato', semPagina: true },
 ];
