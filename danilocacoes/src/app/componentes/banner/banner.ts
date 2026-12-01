@@ -82,7 +82,7 @@ export class Banner implements OnInit, OnDestroy {
       subtitulo: 'Montado na beira da piscina para uma festa refrescante.',
     },
     {
-      imagem: 'imagens/Gemini_Generated_Image_absf9cabsf9cabsf.jpg',
+      imagem: 'imagens/pipoca.jpg',
       alt: 'Carrinho de pipoca listrado de vermelho e branco em uma festa',
       titulo: 'Pipoca',
       destaque: 'e Algodão Doce',
