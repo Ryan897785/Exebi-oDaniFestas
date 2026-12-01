@@ -24,9 +24,9 @@
         <label class="campo">
           <span class="campo__rotulo">Data da festa *</span>
           <input type="date" name="data" [(ngModel)]="data" [min]="hoje" required
-            [class.campo--erro]="enviado() && !data()" />
-          @if (enviado() && !data()) {
-            <span class="campo__erro">Escolha a data da festa.</span>
+            [class.campo--erro]="enviado() && erroData()" />
+          @if (enviado() && erroData()) {
+            <span class="campo__erro">{{ erroData() }}</span>
           }
         </label>
       </div>
@@ -37,6 +37,16 @@
           [class.campo--erro]="enviado() && !bairro().trim()" />
         @if (enviado() && !bairro().trim()) {
           <span class="campo__erro">Informe o local da festa.</span>
+        }
+      </label>
+
+      <label class="campo">
+        <span class="campo__rotulo">Tipo de evento *</span>
+        <input type="text" name="evento" [(ngModel)]="evento"
+          placeholder="Ex: Aniversário infantil, festa familiar, evento de empresa" required
+          [class.campo--erro]="enviado() && !evento().trim()" />
+        @if (enviado() && !evento().trim()) {
+          <span class="campo__erro">Informe o tipo de evento.</span>
         }
       </label>
 
